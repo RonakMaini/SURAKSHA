@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'home_screen.dart';
 import '../theme/app_theme.dart';
 import 'registration_screen.dart';
 
@@ -57,6 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
       // Check email verification
       await user.reload();
+
       final refreshedUser = FirebaseAuth.instance.currentUser;
 
       if (refreshedUser == null || !refreshedUser.emailVerified) {
@@ -70,15 +72,17 @@ class _LoginScreenState extends State<LoginScreen> {
         _showMessage(
           'Please verify your email. A new verification link has been sent.',
         );
+
         return;
       }
 
       if (!mounted) return;
 
-      _showMessage('Welcome to SURAKSHA! Login successful.');
-
-      // Firebase session is now active.
-      // Dashboard navigation will be added next.
+      // Navigate to Home after successful login
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const HomeScreen()),
+      );
     } on FirebaseAuthException catch (e) {
       String message;
 
@@ -113,9 +117,11 @@ class _LoginScreenState extends State<LoginScreen> {
       }
 
       if (!mounted) return;
+
       _showMessage(message);
     } catch (e) {
       if (!mounted) return;
+
       _showMessage('Something went wrong. Please try again.');
     } finally {
       if (mounted) {
@@ -168,9 +174,11 @@ class _LoginScreenState extends State<LoginScreen> {
       }
 
       if (!mounted) return;
+
       _showMessage(message);
     } catch (e) {
       if (!mounted) return;
+
       _showMessage('Something went wrong. Please try again.');
     } finally {
       if (mounted) {
