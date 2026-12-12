@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1000102935288",
+    "project_id": "suraksha-ccd72",
+    "storage_bucket": "suraksha-ccd72.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1000102935288:android:507fd3775aed1e1b4bd90d",
+        "android_client_info": {
+          "package_name": "com.example.suraksha_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAOwKYXfMuW3R-ersm7wrnBJ0OzRMtcuC4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
