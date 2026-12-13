@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "com.example.suraksha_app"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -22,6 +22,8 @@ android {
         applicationId = "com.example.suraksha_app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
+
+        // Suraksha: flutter_secure_storage needs minSdk 23 or higher
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION

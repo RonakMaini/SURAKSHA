@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/sos_button.dart';
 import 'login_screen.dart';
+import 'trusted_contacts_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -19,25 +21,6 @@ class _HomeScreenState extends State<HomeScreen> {
   void dispose() {
     destinationController.dispose();
     super.dispose();
-  }
-
-  void showSOSDialog() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: AppTheme.surface,
-        title: const Text('Emergency SOS'),
-        content: const Text(
-          'SOS is not connected yet. Emergency alerts will be added in the next development phase.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Close'),
-          ),
-        ],
-      ),
-    );
   }
 
   @override
@@ -224,7 +207,7 @@ class _HomeScreenState extends State<HomeScreen> {
             width: double.infinity,
             height: 125,
             child: ElevatedButton(
-              onPressed: showSOSDialog,
+              onPressed: () => showSosCountdown(context),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFB3263A),
                 foregroundColor: Colors.white,
@@ -293,54 +276,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class TrustedContactsScreen extends StatelessWidget {
-  const TrustedContactsScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.all(22),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(height: 20),
-          Text(
-            'Trusted Contacts',
-            style: TextStyle(
-              color: AppTheme.textPrimary,
-              fontSize: 25,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          SizedBox(height: 25),
-          Center(
-            child: Column(
-              children: [
-                Icon(Icons.groups, size: 65, color: AppTheme.primary),
-                SizedBox(height: 15),
-                Text(
-                  'Trusted Contacts Module',
-                  style: TextStyle(
-                    color: AppTheme.textPrimary,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 10),
-                Text(
-                  'Your teammate will implement adding, editing and managing emergency contacts here.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: AppTheme.textSecondary),
-                ),
-              ],
             ),
           ),
         ],
